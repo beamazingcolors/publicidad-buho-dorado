@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Casa Búho Dorado | Parrilla Boutique de Instagram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #b58a3d;
+      --primary-deep: #8c6b2d;
+      --primary-light: #f2d585;
+      --primary-fixed: #fbe8b5;
+      --background: #fefbf6;
+      --surface: #fef9f0;
+      --surface-container: #f4efe6;
+      --surface-high: #ede6da;
+      --on-surface: #1d1c16;
+      --on-surface-variant: #4d453a;
+      --outline: #7e7465;
+      --outline-variant: #cfc4b4;
+      --obsidian: #110f0b;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 56px 24px 96px;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    /* Boutique Intro — Sin barra superior, sin logo arriba */
+    .masthead {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.8vw, 52px);
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin-bottom: 18px;
+    }
+
+    .masthead-title em {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 300;
+    }
+
+    .hairline {
+      width: 56px;
+      height: 1px;
+      background-color: var(--primary);
+      margin: 0 auto 22px;
+    }
+
+    .masthead-desc {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--on-surface-variant);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Controls — Flat Underline Tabs */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: 16px 0;
+      margin-bottom: 28px;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      padding: 6px 0;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--outline);
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sub-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .lang-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--outline);
+    }
+
+    /* Views */
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    /* Instagram 3-Column Boutique Grid */
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .post-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ultra-Clean Full-Bleed Boutique Card (Sin rectángulos ni marcos) */
+    .boutique-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--obsidian);
+      box-shadow: 0 20px 44px rgba(17, 15, 11, 0.14);
+      cursor: pointer;
+    }
+
+    .boutique-card.story-ratio {
+      aspect-ratio: 9 / 16;
+    }
+
+    .boutique-card .card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .boutique-card:hover .card-photo {
+      transform: scale(1.045);
+    }
+
+    /* Strong Multi-Stop Scrim for Bulletproof Legibility on Every Background */
+    .boutique-card .card-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        to top,
+        rgba(10, 9, 7, 0.95) 0%,
+        rgba(10, 9, 7, 0.80) 22%,
+        rgba(10, 9, 7, 0.42) 44%,
+        rgba(10, 9, 7, 0.12) 66%,
+        rgba(10, 9, 7, 0.0) 100%
+      );
+    }
+
+    /* Extra Contrast Scrim for Bright Backgrounds (Turtles, Transport, Bays) */
+    .boutique-card.scrim-extra .card-scrim {
+      background: linear-gradient(
+        to top,
+        rgba(8, 7, 5, 0.98) 0%,
+        rgba(8, 7, 5, 0.90) 26%,
+        rgba(8, 7, 5, 0.62) 48%,
+        rgba(8, 7, 5, 0.22) 70%,
+        rgba(8, 7, 5, 0.03) 100%
+      );
+    }
+
+    .boutique-card.scrim-extra .card-photo {
+      filter: brightness(0.92) contrast(1.04);
+    }
+
+    /* Minimal Boutique Typography Overlay */
+    .boutique-content {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    .align-center .boutique-content {
+      text-align: center;
+    }
+
+    .align-left .boutique-content {
+      text-align: left;
+    }
+
+    .b-kicker {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: var(--primary-light);
+      margin-bottom: 12px;
+      display: block;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    }
+
+    .b-headline {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.18;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.90), 0 1px 4px rgba(0, 0, 0, 0.80);
+    }
+
+    .b-headline.quote-style {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--primary-fixed);
+      font-size: 28px;
+    }
+
+    .b-rule {
+      width: 36px;
+      height: 1px;
+      background-color: var(--primary-light);
+      margin: 0 auto 14px;
+      opacity: 0.9;
+    }
+
+    .align-left .b-rule {
+      margin: 0 0 14px;
+    }
+
+    .b-brand-sign {
+      font-family: var(--font-sans);
+      font-size: 8.5px;
+      font-weight: 500;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(255, 252, 245, 0.90);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.90);
+    }
+
+    /* Action Bar Below Each Card */
+    .post-meta-strip {
+      padding: 14px 2px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(207, 196, 180, 0.65);
+      gap: 10px;
+    }
+
+    .post-meta-left {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .post-meta-right {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--outline);
+    }
+
+    .post-meta-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--on-surface);
+      padding: 8px 0 12px;
+      line-height: 1.3;
+    }
+
+    .card-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-action {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn-action:hover {
+      background-color: var(--primary-deep);
+      border-color: var(--primary-deep);
+    }
+
+    .btn-action:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-action-outline {
+      background-color: transparent;
+      color: var(--primary-deep);
+      border: 1px solid var(--primary);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-action-outline:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Section Header for Chef Carousel & Stories */
+    .campaign-intro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 18px;
+      margin-bottom: 32px;
+    }
+
+    .campaign-intro-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .campaign-intro-sub {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--on-surface-variant);
+      max-width: 660px;
+      margin-top: 8px;
+    }
+
+    /* Stories 5-Column Grid */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .stories-grid .b-headline {
+      font-size: 21px;
+    }
+
+    .stories-grid .boutique-content {
+      left: 20px;
+      right: 20px;
+      bottom: 24px;
+    }
+
+    /* Bilingual Copy Block */
+    .bilingual-copy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .copy-card {
+      background-color: var(--surface);
+      border: 1px solid var(--outline-variant);
+      padding: 28px;
+    }
+
+    .copy-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .copy-card-lang {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .copy-card-text {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.78;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin-bottom: 16px;
+    }
+
+    .copy-card-tags {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--primary-deep);
+      line-height: 1.65;
+    }
+
+    /* Calendar View */
+    .week-block {
+      margin-bottom: 48px;
+    }
+
+    .week-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .week-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .week-theme {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .calendar-row {
+      display: grid;
+      grid-template-columns: 104px 1fr 1.35fr 164px;
+      gap: 24px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: start;
+    }
+
+    .cal-thumb {
+      width: 104px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid rgba(181, 138, 61, 0.24);
+      cursor: pointer;
+    }
+
+    .cal-day {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .cal-product {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--on-surface);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .cal-specs {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--outline);
+      line-height: 1.65;
+    }
+
+    .cal-copy-preview {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--on-surface-variant);
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+
+    .cal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Detail Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 15, 11, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+      cursor: pointer;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--background);
+      border: 1px solid rgba(181, 138, 61, 0.32);
+      max-width: 1100px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+      cursor: default;
+    }
+
+    .modal-visual-pane {
+      background-color: var(--surface-container);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      border-right: 1px solid var(--outline-variant);
+    }
+
+    .modal-info-pane {
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .modal-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: 12px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--primary);
+    }
+
+    .detail-heading {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin: 12px 0 14px;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 18px;
+    }
+
+    .spec-item-label {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--outline);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .spec-item-val {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .caption-section-label {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .caption-box {
+      background-color: var(--surface);
+      border: 1px solid var(--outline-variant);
+      padding: 16px 18px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--on-surface);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .hashtags-box {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--primary-deep);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    /* Solo Clean Presentation Mode */
+    .solo-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(12, 10, 8, 0.96);
+      z-index: 1200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .solo-overlay.open {
+      display: flex;
+    }
+
+    .solo-frame {
+      width: min(500px, 86vw);
+      cursor: default;
+    }
+
+    .solo-frame.story-frame {
+      width: min(360px, 82vw);
+    }
+
+    .solo-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      cursor: default;
+    }
+
+    .solo-btn {
+      background: transparent;
+      border: 1px solid rgba(242, 213, 133, 0.65);
+      color: var(--primary-fixed);
+      padding: 10px 22px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .solo-btn-fill {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #ffffff;
+    }
+
+    /* Status Toast */
+    .status-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--obsidian);
+      color: var(--primary-fixed);
+      border: 1px solid var(--primary);
+      padding: 14px 22px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      z-index: 1500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    .status-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 72px;
+      padding-top: 28px;
+      border-top: 1px solid var(--outline-variant);
+      text-align: center;
+    }
+
+    .footer-note-brand {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    @media (max-width: 1140px) {
+      .stories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .ig-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modal-dialog {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+      }
+      .modal-visual-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--outline-variant);
+      }
+      .bilingual-copy-grid {
+        grid-template-columns: 1fr;
+      }
+      .calendar-row {
+        grid-template-columns: 90px 1fr;
+      }
+      .cal-copy-preview, .cal-actions {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 32px 16px 64px;
+      }
+      .ig-grid,
+      .stories-grid,
+      .modal-btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section class="masthead">
+      <span class="masthead-kicker">Hospitalidad Boutique</span>
+      <h1 class="masthead-title">Casa Búho Dorado<br/><em>Parrilla de Instagram</em></h1>
+      <div class="hairline"></div>
+      <p class="masthead-desc">
+        Fotografía a sangre completa con composición minimalista, tipografía oficial Playfair Display e Inter y descarga directa en PNG de alta resolución (1080 x 1350 y 1080 x 1920). Diseñado para inspirar reservaciones directas en Instagram.
+      </p>
+    </section>
+
+    <div class="controls-bar">
+      <div class="tab-group" id="main-tabs">
+        <button class="tab-btn active" data-panel="panel-grid">Parrilla Boutique (18)</button>
+        <button class="tab-btn" data-panel="panel-calendar">Calendario (6 Semanas)</button>
+        <button class="tab-btn" data-panel="panel-chef">Carrusel Chef Privado</button>
+        <button class="tab-btn" data-panel="panel-stories">5 Stories Disponibilidad</button>
+      </div>
+      <div class="lang-switch">
+        <span class="lang-label">Idioma de Artes</span>
+        <button class="tab-btn active" data-lang="es">ES</button>
+        <button class="tab-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: 18 BOUTIQUE FEED POSTS -->
+    <section id="panel-grid" class="section-panel active">
+      <div class="sub-filter-bar">
+        <div class="tab-group" id="filter-tabs">
+          <button class="tab-btn active" data-filter="todos">Todas (18)</button>
+          <button class="tab-btn" data-filter="villa">La Villa</button>
+          <button class="tab-btn" data-filter="servicios">Servicios</button>
+          <button class="tab-btn" data-filter="experiencias">Experiencias</button>
+          <button class="tab-btn" data-filter="destino">Destino y Reserva</button>
+        </div>
+      </div>
+      <div class="ig-grid" id="instagram-grid"></div>
+    </section>
+
+    <!-- PANEL 2: 6-WEEK CALENDAR -->
+    <section id="panel-calendar" class="section-panel">
+      <div id="calendar-container"></div>
+    </section>
+
+    <!-- PANEL 3: PRIVATE CHEF CAROUSEL -->
+    <section id="panel-chef" class="section-panel">
+      <div class="campaign-intro">
+        <div>
+          <span class="masthead-kicker" style="margin-bottom: 6px;">Alta Gastronomía</span>
+          <h2 class="campaign-intro-title">Carrusel de 6 Láminas sobre el Chef Privado</h2>
+          <p class="campaign-intro-sub">
+            Secuencia boutique 4:5 lista para publicar y descargar en alta resolución con menús a la medida.
+          </p>
+        </div>
+      </div>
+      <div class="ig-grid" id="chef-carousel-grid"></div>
+      <div class="bilingual-copy-grid" id="chef-copy-grid"></div>
+    </section>
+
+    <!-- PANEL 4: 5 AVAILABILITY STORIES (9:16) -->
+    <section id="panel-stories" class="section-panel">
+      <div class="campaign-intro">
+        <div>
+          <span class="masthead-kicker" style="margin-bottom: 6px;">Conversión Directa</span>
+          <h2 class="campaign-intro-title">5 Historias 9:16 para Fechas Disponibles</h2>
+          <p class="campaign-intro-sub">
+            Secuencia vertical 1080 x 1920 para despertar deseo inmediato y dirigir consultas por mensaje directo en Instagram.
+          </p>
+        </div>
+      </div>
+      <div class="stories-grid" id="stories-grid"></div>
+      <div class="bilingual-copy-grid" id="stories-guide-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      <div class="footer-note-brand">Casa Búho Dorado</div>
+    </footer>
+
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-visual-pane">
+        <div id="modal-visual-pane"></div>
+        <button class="btn-action" id="modal-download-btn">Descargar Imagen PNG (1080 x 1350)</button>
+      </div>
+      <div class="modal-info-pane">
+        <div>
+          <div class="modal-top-row">
+            <span class="masthead-kicker" style="margin-bottom: 0;" id="modal-schedule"></span>
+            <button class="modal-close" id="modal-close-btn">Cerrar</button>
+          </div>
+          <h2 class="detail-heading" id="modal-title"></h2>
+
+          <div class="detail-specs-grid">
+            <div>
+              <span class="spec-item-label">Producto o Servicio</span>
+              <span class="spec-item-val" id="modal-product"></span>
+            </div>
+            <div>
+              <span class="spec-item-label">Formato</span>
+              <span class="spec-item-val" id="modal-format"></span>
+            </div>
+            <div>
+              <span class="spec-item-label">Objetivo Comercial</span>
+              <span class="spec-item-val" id="modal-objective"></span>
+            </div>
+            <div>
+              <span class="spec-item-label">Llamado a la Acción</span>
+              <span class="spec-item-val" id="modal-cta"></span>
+            </div>
+          </div>
+
+          <span class="caption-section-label" id="modal-caption-label">Copy Oficial</span>
+          <div class="caption-box" id="modal-caption"></div>
+
+          <span class="caption-section-label">Hashtags</span>
+          <div class="hashtags-box" id="modal-hashtags"></div>
+        </div>
+
+        <div class="modal-btn-row">
+          <button class="btn-action" id="copy-caption-btn">Copiar Copy</button>
+          <button class="btn-action-outline" id="toggle-modal-lang-btn">Ver en Inglés</button>
+          <button class="btn-action-outline" id="open-solo-btn">Vista Limpia</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Solo Clean Presentation Mode -->
+  <div class="solo-overlay" id="solo-overlay" aria-hidden="true">
+    <div class="solo-frame" id="solo-frame"></div>
+    <div class="solo-actions">
+      <button class="solo-btn solo-btn-fill" id="solo-download-btn">Descargar PNG</button>
+      <button class="solo-btn" id="solo-close-btn">Volver a la parrilla</button>
+    </div>
+  </div>
+
+  <div class="status-toast" id="status-toast"></div>
+
+  <script>
+    const posts = [
+      {
+        id: 1,
+        slug: "01-la-villa-akumal",
+        week: 1,
+        weekTheme: "Identidad y Posicionamiento de la Villa",
+        day: "Lunes",
+        time: "18:00 hrs",
+        category: "villa",
+        product: "Renta Vacacional Exclusiva — La Residencia",
+        format: "Post Boutique 4:5",
+        objective: "Atracción y Deseo de Reserva Directa",
+        cta: "Enviar mensaje directo para consultar fechas",
+        align: "align-center",
+        quoteStyle: true,
+        image: "images/01-la-villa.jpg",
+        fallback: "images/01-la-villa.jpg",
+        es: {
+          kicker: "Refugio Privado",
+          headline: "We are not hosts, we are memory makers.",
+          caption: "Hay estancias que se reservan por una semana y se recuerdan toda la vida.\n\nEn el corazón de la selva maya de Akumal, Casa Búho Dorado reúne la nobleza de las antiguas haciendas mexicanas con arquitectura contemporánea sobre diez mil metros cuadrados privados, a cinco minutos del Mar Caribe.\n\nCuatro suites privadas, alberca rodeada de vegetación, dos cocinas de autor y la atención dedicada de Valentina para hasta diez huéspedes.\n\nEscríbenos por mensaje directo o visita el enlace en nuestra biografía para consultar disponibilidad."
+        },
+        en: {
+          kicker: "Private Sanctuary",
+          headline: "We are not hosts, we are memory makers.",
+          caption: "Some stays are booked for a week and remembered for a lifetime.\n\nSet within ten thousand square meters of untouched Mayan jungle in Akumal, Casa Búho Dorado pairs the quiet poise of historic Mexican haciendas with contemporary organic architecture, five minutes from the Caribbean Sea.\n\nFour private suites, a serene jungle pool, two signature kitchens and bespoke hospitality curated by Valentina for up to ten guests.\n\nSend us a direct message or tap the link in our bio to check private dates."
+        },
+        hashtags: "#CasaBuhoDorado #AkumalVilla #RivieraMayaLuxury #QuietLuxuryTravel #PrivateVillaMexico #RentaVacacionalDeLujo #MemoryMakers"
+      },
+      {
+        id: 2,
+        slug: "02-origenes-misticismo",
+        week: 1,
+        weekTheme: "Identidad y Posicionamiento de la Villa",
+        day: "Miércoles",
+        time: "19:00 hrs",
+        category: "villa",
+        product: "Orígenes y Misticismo — La Historia del Guardián",
+        format: "Carrusel Narrativo 4:5",
+        objective: "Diferenciación Emocional de Marca",
+        cta: "Guardar publicación y escribir por mensaje directo",
+        align: "align-left",
+        image: "images/02-origenes.jpg",
+        fallback: "images/02-origenes.jpg",
+        es: {
+          kicker: "Orígenes",
+          headline: "Antes de la piedra, la selva nos eligió",
+          caption: "Hay residencias que se construyen con piedra y madera. Otras nacen mucho antes, con una historia que les da alma.\n\nAntes de colocar el primer muro de Casa Búho Dorado, celebramos una ceremonia tradicional maya para pedir permiso a la selva y honrar a los Aluxes. Mientras la luz dorada caía entre los árboles, un pequeño búho observó en silencio todo el ritual.\n\nHoy sigue visitándonos al caer la tarde. Escríbenos por mensaje directo para conocer nuestras fechas disponibles."
+        },
+        en: {
+          kicker: "Origins",
+          headline: "Before the stone, the jungle chose us",
+          caption: "Some estates are shaped from stone and timber. Others begin much earlier, with a story that gives them soul.\n\nBefore laying the first stone of Casa Búho Dorado, we held a traditional Mayan ceremony to honor the jungle and the Aluxes. As golden light settled through the canopy, a small owl appeared and watched the entire blessing in stillness.\n\nIt still visits us at dusk. Send us a direct message to explore available dates."
+        },
+        hashtags: "#CasaBuhoDorado #MayanJungle #QuietLuxury #AkumalRetreat #SoulfulTravel #RivieraMaya"
+      },
+      {
+        id: 3,
+        slug: "03-arquitectura-organica",
+        week: 1,
+        weekTheme: "Identidad y Posicionamiento de la Villa",
+        day: "Viernes",
+        time: "17:30 hrs",
+        category: "villa",
+        product: "Arquitectura Orgánica y Sostenibilidad",
+        format: "Post Boutique 4:5",
+        objective: "Autoridad Estética y Valor Percibido",
+        cta: "Solicitar tarifas privadas por mensaje directo",
+        align: "align-left",
+        image: "images/03-arquitectura.jpg",
+        fallback: "images/03-arquitectura.jpg",
+        es: {
+          kicker: "Arquitectura",
+          headline: "Herencia de hacienda, calma contemporánea",
+          caption: "La arquitectura más memorable es la que deja respirar al paisaje.\n\nCasa Búho Dorado entrelaza la solidez de las antiguas haciendas mexicanas con líneas contemporáneas, mampostería maya certificada y maderas finas locales. Cada espacio fue trazado para recibir la luz dorada con serenidad y frescura natural.\n\nEscríbenos por mensaje directo para consultar tarifas privadas de temporada."
+        },
+        en: {
+          kicker: "Architecture",
+          headline: "Hacienda heritage, contemporary stillness",
+          caption: "The most enduring architecture allows the landscape to breathe.\n\nCasa Búho Dorado weaves the timeless proportions of historic Mexican haciendas with contemporary minimalism, certified Mayan limestone and fine local woods crafted to catch the afternoon light.\n\nSend us a direct message to request seasonal rates."
+        },
+        hashtags: "#OrganicArchitecture #MexicanHacienda #LuxuryDesign #CasaBuhoDorado #ArchitecturalSanctuary #Akumal"
+      },
+      {
+        id: 4,
+        slug: "04-cuatro-suites-lujo",
+        week: 2,
+        weekTheme: "Espacios de la Villa y Privacidad Total",
+        day: "Lunes",
+        time: "18:00 hrs",
+        category: "villa",
+        product: "Cuatro Suites Privadas de Lujo",
+        format: "Carrusel de Espacios 4:5",
+        objective: "Conversión de Familias y Grupos Selectos",
+        cta: "Cotizar estadía para hasta 10 huéspedes por DM",
+        align: "align-left",
+        image: "images/04-suites.jpg",
+        fallback: "images/04-suites.jpg",
+        es: {
+          kicker: "Descanso",
+          headline: "Cuatro suites envueltas en silencio",
+          caption: "Viajar acompañado sin sacrificar un solo instante de intimidad.\n\nNuestras cuatro suites están diseñadas para recibir cómodamente hasta diez huéspedes y un máximo de ocho adultos. Textiles suaves, silencio verde y el confort preciso para despertar sin prisa.\n\nConsulta fechas para tu próxima escapada familiar escribiéndonos por mensaje directo."
+        },
+        en: {
+          kicker: "Rest",
+          headline: "Four suites wrapped in stillness",
+          caption: "Gather the people you love without sacrificing a moment of personal calm.\n\nOur four spacious suites host up to ten guests with a maximum of eight adults. Soft natural linens, verdant views and serene acoustics turn every morning into a quiet ritual.\n\nSend us a direct message to check dates for your next family escape."
+        },
+        hashtags: "#LuxurySuites #FamilyLuxuryTravel #PrivateVillaAkumal #CasaBuhoDorado #RivieraMayaStay"
+      },
+      {
+        id: 5,
+        slug: "05-alberca-dos-cocinas",
+        week: 2,
+        weekTheme: "Espacios de la Villa y Privacidad Total",
+        day: "Miércoles",
+        time: "18:30 hrs",
+        category: "villa",
+        product: "Alberca Privada, Terraza y Dos Cocinas de Autor",
+        format: "Post Boutique 4:5",
+        objective: "Deseo Inmediato de Estancia",
+        cta: "Reservar tu semana privada desde la biografía",
+        align: "align-center",
+        image: "images/05-alberca-cocinas.jpg",
+        fallback: "images/05-alberca-cocinas.jpg",
+        es: {
+          kicker: "Vida Exterior",
+          headline: "Alberca privada y dos cocinas de autor",
+          caption: "Tardes largas junto al agua, fuego lento al aire libre y nadie más alrededor.\n\nLa terraza principal integra el interior de la villa con una alberca privada rodeada de selva. Dos cocinas totalmente equipadas, incluyendo cocina exterior con horno de leña, asador y comal, convierten cada comida en un encuentro memorable.\n\nEscríbenos por mensaje directo para conocer disponibilidad."
+        },
+        en: {
+          kicker: "Outdoor Living",
+          headline: "Private pool and two signature kitchens",
+          caption: "Unhurried afternoons by the water, open-fire dining under the canopy and complete seclusion.\n\nOur expansive terrace seamlessly connects the residence with a private pool nestled in tropical greenery. Two fully equipped kitchens, including an outdoor culinary pavilion with a wood-fired oven, grill and comal, elevate every gathering.\n\nMessage us directly to explore open dates."
+        },
+        hashtags: "#PrivatePoolVilla #OutdoorKitchen #WoodFiredOven #CasaBuhoDorado #LuxuryVacationRental #Akumal"
+      },
+      {
+        id: 6,
+        slug: "06-concierge-valentina",
+        week: 2,
+        weekTheme: "Espacios de la Villa y Privacidad Total",
+        day: "Viernes",
+        time: "17:30 hrs",
+        category: "servicios",
+        product: "Concierge Personal Dedicado — Valentina",
+        format: "Post Boutique 4:5",
+        objective: "Generar Confianza para Reserva Directa",
+        cta: "Enviar mensaje directo para hablar con Valentina",
+        align: "align-left",
+        image: "images/06-concierge.jpg",
+        fallback: "images/06-concierge.jpg",
+        es: {
+          kicker: "Concierge",
+          headline: "Valentina diseña tu viaje antes de llegar",
+          caption: "En Casa Búho Dorado el lujo es no tener que preocuparte por nada.\n\nPuedes disfrutar la villa a tu propio ritmo o dejar que Valentina, tu concierge personal, organice cada detalle: despensa previa a tu llegada, traslados privados, chef en casa, yates, masajes en la terraza y reservaciones exclusivas.\n\nEscríbenos por mensaje directo para diseñar tu estancia."
+        },
+        en: {
+          kicker: "Concierge",
+          headline: "Valentina curates your stay before you arrive",
+          caption: "At Casa Búho Dorado, true luxury is effortless presence.\n\nEnjoy the villa entirely at your own pace, or entrust every detail to Valentina, your dedicated personal concierge: pre-arrival provisioning, private transfers, in-villa chef dinners, private yachts and sanctuary wellness.\n\nSend us a direct message to begin planning your stay."
+        },
+        hashtags: "#PrivateConcierge #BespokeHospitality #QuietLuxuryVilla #CasaBuhoDorado #AkumalLuxury"
+      },
+      {
+        id: 7,
+        slug: "07-transportacion-privada",
+        week: 3,
+        weekTheme: "Servicios de Firma — Traslados, Gastronomía y Náutica",
+        day: "Lunes",
+        time: "18:00 hrs",
+        category: "servicios",
+        product: "Transportación Privada de Lujo",
+        format: "Post Boutique 4:5",
+        objective: "Eliminar Fricción Logística",
+        cta: "Incluir traslado VIP al escribir por DM",
+        align: "align-center",
+        scrimExtra: true,
+        image: "images/07-transportacion.jpg",
+        fallback: "images/07-transportacion.jpg",
+        es: {
+          kicker: "Traslados VIP",
+          headline: "Del aeropuerto al silencio de tu villa",
+          caption: "Tus vacaciones comienzan en el momento exacto en que aterrizas.\n\nCoordinamos transportación privada de lujo desde los aeropuertos internacionales de Cancún y Tulum directamente hasta el acceso privado de Casa Búho Dorado. Choferes bilingües, unidades ejecutivas y puntualidad absoluta.\n\nSolicita tu traslado privado por mensaje directo."
+        },
+        en: {
+          kicker: "VIP Transfers",
+          headline: "From runway to jungle serenity",
+          caption: "Your retreat begins the moment you step outside arrivals.\n\nWe arrange private luxury transfers from Cancun and Tulum international airports directly to the private gates of Casa Búho Dorado. Bilingual chauffeurs, executive vehicles and effortless timing day or night.\n\nMessage us directly to arrange your arrival."
+        },
+        hashtags: "#PrivateTransfer #LuxuryArrival #TulumAirport #CancunVIP #CasaBuhoDorado #RivieraMaya"
+      },
+      {
+        id: 8,
+        slug: "08-chef-privado",
+        week: 3,
+        weekTheme: "Servicios de Firma — Traslados, Gastronomía y Náutica",
+        day: "Miércoles",
+        time: "19:00 hrs",
+        category: "servicios",
+        product: "Experiencia de Chef Privado",
+        format: "Post Boutique 4:5",
+        objective: "Impulsar Valor Percibido",
+        cta: "Personalizar tu menú por mensaje directo",
+        align: "align-left",
+        image: "images/08-chef-privado.jpg",
+        fallback: "images/08-chef-privado.jpg",
+        es: {
+          kicker: "Alta Gastronomía",
+          headline: "Chef privado en la calma de tu mesa",
+          caption: "La mejor mesa de la Riviera Maya está en tu propia terraza.\n\nNuestro servicio de chef privado diseña desayunos frescos frente a la selva y cenas de autor bajo las estrellas, utilizando ingredientes locales de temporada y técnicas de alta cocina mexicana e internacional.\n\nEscríbenos por mensaje directo para personalizar tu menú."
+        },
+        en: {
+          kicker: "Fine Dining",
+          headline: "Private chef in the stillness of your terrace",
+          caption: "The finest table in the Riviera Maya is set on your own terrace.\n\nOur private chef experience transforms every meal into an unhurried sensory ritual, blending seasonal local ingredients with contemporary Mexican and international gastronomy.\n\nSend us a direct message to curate your menu."
+        },
+        hashtags: "#PrivateChefMexico #InVillaDining #LuxuryGastronomy #CasaBuhoDorado #AkumalDining"
+      },
+      {
+        id: 9,
+        slug: "09-charter-yates",
+        week: 3,
+        weekTheme: "Servicios de Firma — Traslados, Gastronomía y Náutica",
+        day: "Viernes",
+        time: "17:00 hrs",
+        category: "servicios",
+        product: "Charter de Yates Privados",
+        format: "Post Boutique 4:5",
+        objective: "Atraer Huéspedes de Alto Perfil",
+        cta: "Agregar experiencia náutica por DM",
+        align: "align-left",
+        scrimExtra: true,
+        image: "images/09-yates.jpg",
+        fallback: "images/09-yates.jpg",
+        es: {
+          kicker: "Náutica Privada",
+          headline: "El Caribe desde tu propia cubierta",
+          caption: "De tu alberca en la selva a navegar en privado sobre aguas turquesas.\n\nValentina coordina charters exclusivos de yates y catamaranes de alta gama para explorar arrecifes, caletas escondidas y brindar con champaña frente a la puesta de sol.\n\nEscríbenos por mensaje directo para sumar esta experiencia a tu estancia."
+        },
+        en: {
+          kicker: "Private Yachting",
+          headline: "The Caribbean from your private deck",
+          caption: "Move effortlessly from your private jungle pool to the open turquoise waters of the Caribbean.\n\nValentina arranges private luxury yachts and catamarans tailored to your group, complete with reef snorkeling, secluded coves and chilled champagne at sunset.\n\nSend us a direct message to pair a day at sea with your stay."
+        },
+        hashtags: "#PrivateYachtCharter #CaribbeanYachting #LuxuryRivieraMaya #CasaBuhoDorado #Akumal"
+      },
+      {
+        id: 10,
+        slug: "10-santuario-masajes",
+        week: 4,
+        weekTheme: "Bienestar Privado y Servicio de Gran Hotelería",
+        day: "Lunes",
+        time: "18:00 hrs",
+        category: "experiencias",
+        product: "Santuario de Masajes en la Villa",
+        format: "Post Boutique 4:5",
+        objective: "Captar Viajeros de Bienestar",
+        cta: "Agendar ritual de masaje por DM",
+        align: "align-left",
+        image: "images/10-masajes.jpg",
+        fallback: "images/10-masajes.jpg",
+        es: {
+          kicker: "Bienestar",
+          headline: "Rituales mayas en tu propia terraza",
+          caption: "No necesitas salir de tu refugio para experimentar una restauración profunda.\n\nTerapeutas certificados llevan la calma de un spa privado directamente a tu villa. Aceites esenciales orgánicos y técnicas mayas ancestrales acompañados únicamente por el susurro de la selva.\n\nAgenda tu ritual por mensaje directo al confirmar tus fechas."
+        },
+        en: {
+          kicker: "Wellness",
+          headline: "Mayan rituals on your private terrace",
+          caption: "Deep restoration requires no departure from stillness.\n\nCertified therapists bring the serenity of a private sanctuary directly to your terrace at Casa Búho Dorado, blending organic essential oils with ancestral Mayan techniques.\n\nSend us a direct message to reserve your ritual."
+        },
+        hashtags: "#InVillaSpa #MayanWellness #QuietLuxuryRetreat #CasaBuhoDorado #AkumalWellness"
+      },
+      {
+        id: 11,
+        slug: "11-yoga-amanecer",
+        week: 4,
+        weekTheme: "Bienestar Privado y Servicio de Gran Hotelería",
+        day: "Miércoles",
+        time: "09:00 hrs",
+        category: "experiencias",
+        product: "Clases Privadas de Yoga y Meditación",
+        format: "Post Boutique 4:5",
+        objective: "Atraer Retiros Privados",
+        cta: "Coordinar sesiones matutinas por DM",
+        align: "align-center",
+        scrimExtra: true,
+        image: "images/11-yoga.jpg",
+        fallback: "images/11-yoga.jpg",
+        es: {
+          kicker: "Amanecer",
+          headline: "Respira al ritmo de la selva",
+          caption: "La primera luz sobre los árboles, el aire tibio de la mañana y una práctica creada solo para ti.\n\nInstructores experimentados acuden a Casa Búho Dorado para dirigir sesiones privadas de Hatha Yoga, Vinyasa y meditación al amanecer.\n\nEscríbenos por mensaje directo para consultar fechas disponibles."
+        },
+        en: {
+          kicker: "Dawn",
+          headline: "Breathe in rhythm with the jungle",
+          caption: "First light across the canopy, warm morning air and a practice tailored solely to your pace.\n\nExperienced instructors come to Casa Búho Dorado to guide private sunrise Hatha, Vinyasa and meditation sessions.\n\nMessage us directly to explore open dates."
+        },
+        hashtags: "#JungleYoga #PrivateWellnessRetreat #AkumalMexico #CasaBuhoDorado #MindfulLuxury"
+      },
+      {
+        id: 12,
+        slug: "12-servicio-mayordomo",
+        week: 4,
+        weekTheme: "Bienestar Privado y Servicio de Gran Hotelería",
+        day: "Viernes",
+        time: "18:00 hrs",
+        category: "experiencias",
+        product: "Servicio de Mayordomo Privado",
+        format: "Post Boutique 4:5",
+        objective: "Diferenciación de Servicio",
+        cta: "Incluir servicio de mayordomo por DM",
+        align: "align-left",
+        image: "images/12-mayordomo.jpg",
+        fallback: "images/12-mayordomo.jpg",
+        es: {
+          kicker: "Hospitalidad",
+          headline: "Atención silenciosa en cada detalle",
+          caption: "La libertad de una casa privada respaldada por el oficio de la gran hotelería.\n\nNuestro servicio opcional de mayordomo privado cuida de cada instante con elegancia y discreción: coctelería de autor junto a la alberca, asistencia de equipaje y coordinación impecable de tus días.\n\nConsulta opciones disponibles por mensaje directo."
+        },
+        en: {
+          kicker: "Hospitality",
+          headline: "Quiet attentiveness in every gesture",
+          caption: "The privacy of a secluded residence elevated by the grace of grand hospitality.\n\nOur optional private butler service tends to every detail with effortless discretion: artisanal poolside cocktails, luggage care and seamless daily coordination.\n\nSend us a direct message to learn more."
+        },
+        hashtags: "#PrivateButler #FiveStarVilla #LuxuryHospitality #CasaBuhoDorado #RivieraMayaEstate"
+      },
+      {
+        id: 13,
+        slug: "13-limpieza-diaria",
+        week: 5,
+        weekTheme: "Impecabilidad, Memorias y Celebraciones Íntimas",
+        day: "Lunes",
+        time: "18:00 hrs",
+        category: "experiencias",
+        product: "Servicio de Limpieza Diario",
+        format: "Post Boutique 4:5",
+        objective: "Transmitir Estándar Hotelero",
+        cta: "Conocer detalles desde la biografía",
+        align: "align-center",
+        scrimExtra: true,
+        image: "images/13-limpieza.jpg",
+        fallback: "images/13-limpieza.jpg",
+        es: {
+          kicker: "Impecabilidad",
+          headline: "Un santuario siempre sereno y listo",
+          caption: "Volver de nadar en el Caribe y encontrar cada espacio fresco, ordenado y luminoso.\n\nNuestro equipo de ama de llaves opera bajo estándares hoteleros internacionales, trabajando con absoluto respeto por tus horarios y tu privacidad.\n\nReserva tu próxima estancia escribiéndonos por mensaje directo."
+        },
+        en: {
+          kicker: "Immaculate Living",
+          headline: "A sanctuary always serene and restored",
+          caption: "Return from the Caribbean turquoise to find every space fresh, serene and effortlessly restored.\n\nOur daily housekeeping team upholds international five-star standards while honoring your privacy and rhythm.\n\nSend us a direct message to check dates."
+        },
+        hashtags: "#LuxuryHousekeeping #ImmaculateVilla #CasaBuhoDorado #AkumalLuxuryStay #PrivateVilla"
+      },
+      {
+        id: 14,
+        slug: "14-fotografia-privada",
+        week: 5,
+        weekTheme: "Impecabilidad, Memorias y Celebraciones Íntimas",
+        day: "Miércoles",
+        time: "18:30 hrs",
+        category: "experiencias",
+        product: "Sesiones de Fotografía Profesional",
+        format: "Post Boutique 4:5",
+        objective: "Generar Memorias Duraderas",
+        cta: "Agendar sesión privada por DM",
+        align: "align-left",
+        image: "images/14-fotografia.jpg",
+        fallback: "images/14-fotografia.jpg",
+        es: {
+          kicker: "Memorias",
+          headline: "Retratos en la luz dorada de la selva",
+          caption: "We are not hosts, we are memory makers.\n\nUn fotógrafo profesional coordina una sesión privada aprovechando la luz cálida de la tarde, la piedra maya de Casa Búho Dorado y la belleza natural de la costa. Un recuerdo atemporal para familias, aniversarios y lunas de miel.\n\nEscríbenos por mensaje directo para agendar tu sesión."
+        },
+        en: {
+          kicker: "Keepsakes",
+          headline: "Portraits framed in golden hour light",
+          caption: "We are not hosts, we are memory makers.\n\nA professional photographer captures your favorite moments in the warm afternoon glow of Casa Búho Dorado and the serene coastline. Crafted for families, anniversaries and honeymoons.\n\nMessage us directly to schedule your private session."
+        },
+        hashtags: "#LuxuryMemories #GoldenHourPortraits #CasaBuhoDorado #AkumalPhotography #MemoryMakers"
+      },
+      {
+        id: 15,
+        slug: "15-ceremonias-eventos",
+        week: 5,
+        weekTheme: "Impecabilidad, Memorias y Celebraciones Íntimas",
+        day: "Viernes",
+        time: "19:00 hrs",
+        category: "experiencias",
+        product: "Ceremonias y Eventos Íntimos",
+        format: "Post Boutique 4:5",
+        objective: "Captar Bodas Íntimas y Pedidas de Mano",
+        cta: "Planear tu celebración por DM",
+        align: "align-left",
+        image: "images/15-ceremonias.jpg",
+        fallback: "images/15-ceremonias.jpg",
+        es: {
+          kicker: "Celebraciones",
+          headline: "Escenarios sagrados para momentos únicos",
+          caption: "Los momentos decisivos merecen un lugar con historia, privacidad y belleza intacta.\n\nEn Casa Búho Dorado diseñamos atmósferas memorables para pedidas de mano bajo las estrellas, matrimonios íntimos, renovaciones de votos y rituales familiares.\n\nCuéntanos tu fecha especial por mensaje directo."
+        },
+        en: {
+          kicker: "Celebrations",
+          headline: "Sacred settings for timeless vows",
+          caption: "Life's defining moments deserve privacy, meaning and untouched beauty.\n\nAt Casa Búho Dorado we orchestrate unforgettable settings for starlit proposals, intimate weddings, vow renewals and family rituals.\n\nShare your celebration vision with us via direct message."
+        },
+        hashtags: "#IntimateWeddingMexico #LuxuryProposal #MayanCeremony #CasaBuhoDorado #RivieraMayaEvents"
+      },
+      {
+        id: 16,
+        slug: "16-expediciones-riviera",
+        week: 6,
+        weekTheme: "Destino, Expediciones y Reserva Directa",
+        day: "Lunes",
+        time: "18:00 hrs",
+        category: "destino",
+        product: "Tours y Expediciones Arqueológicas y Naturalistas",
+        format: "Carrusel de Destinos 4:5",
+        objective: "Atraer Viajeros de Exploración Privada",
+        cta: "Solicitar itinerario privado por DM",
+        align: "align-left",
+        scrimExtra: true,
+        image: "images/16-expediciones.jpg",
+        fallback: "images/16-expediciones.jpg",
+        es: {
+          kicker: "Exploración",
+          headline: "El legado vivo maya a tu ritmo",
+          caption: "Explora la península de Yucatán lejos de las multitudes y con acceso curado.\n\nOrganizamos expediciones privadas naturalistas y arqueológicas desde la puerta de Casa Búho Dorado: los acantilados de Tulum, la pirámide Nohoch Mul en Cobá y las aguas cristalinas del Cenote Sac Actun.\n\nDiseña tu recorrido privado con Valentina por mensaje directo."
+        },
+        en: {
+          kicker: "Exploration",
+          headline: "The living Mayan heritage at your pace",
+          caption: "Discover the Yucatan Peninsula away from crowds through privately curated expeditions.\n\nDepart directly from Casa Búho Dorado with expert guides toward the coastal cliffs of Tulum, the ancient pyramid of Coba and the sapphire underground rivers of Cenote Sac Actun.\n\nMessage us directly to curate your private itinerary."
+        },
+        hashtags: "#PrivateToursMexico #CenoteSacActun #TulumRuins #Coba #CasaBuhoDorado #RivieraMayaLuxury"
+      },
+      {
+        id: 17,
+        slug: "17-akumal-tortugas",
+        week: 6,
+        weekTheme: "Destino, Expediciones y Reserva Directa",
+        day: "Miércoles",
+        time: "18:30 hrs",
+        category: "destino",
+        product: "Ubicación Privilegiada — Akumal y Playas Cercanas",
+        format: "Carrusel de Playas 4:5",
+        objective: "Resaltar Cercanía de 5 Minutos al Caribe",
+        cta: "Consultar fechas disponibles por DM",
+        align: "align-center",
+        scrimExtra: true,
+        image: "images/17-akumal-tortugas.jpg",
+        fallback: "images/17-akumal-tortugas.jpg",
+        es: {
+          kicker: "Santuario Natural",
+          headline: "Akumal, el hogar de las tortugas",
+          caption: "En lengua maya, Akumal significa Lugar de las Tortugas.\n\nA cinco minutos del Caribe Mexicano disfrutas acceso inmediato a Bahía de Akumal, Laguna Yal-Kú, Playa Xpu-ha, Playa Xcacel, Bahía Soliman y Playa Paamul.\n\nDespierta en la selva, nada junto a tortugas marinas y regresa a tu alberca privada. Escríbenos por mensaje directo para conocer disponibilidad."
+        },
+        en: {
+          kicker: "Natural Sanctuary",
+          headline: "Akumal, home of the sea turtles",
+          caption: "In the ancient Mayan tongue, Akumal means Place of the Turtles.\n\nFive minutes from the Caribbean Sea you enjoy effortless reach to Akumal Bay, Yal-Ku Lagoon, Xpu-ha, Xcacel sanctuary, Soliman Bay and Paamul.\n\nWake to jungle stillness, swim beside sea turtles and return to your private pool. Send us a direct message for open dates."
+        },
+        hashtags: "#AkumalBay #PlaceOfTheTurtles #YalKuLagoon #SolimanBay #CasaBuhoDorado #CaribbeanSanctuary"
+      },
+      {
+        id: 18,
+        slug: "18-paquetes-reserva-directa",
+        week: 6,
+        weekTheme: "Destino, Expediciones y Reserva Directa",
+        day: "Viernes",
+        time: "17:30 hrs",
+        category: "destino",
+        product: "Paquetes Personalizados y Reserva Directa",
+        format: "Post de Conversión 4:5",
+        objective: "Cierre de Reservaciones Directas",
+        cta: "Asegurar fechas por mensaje directo",
+        align: "align-center",
+        scrimExtra: true,
+        image: "images/18-bahia-akumal.jpg",
+        fallback: "images/18-bahia-akumal.jpg",
+        es: {
+          kicker: "Reserva Directa",
+          headline: "Asegura tus próximas fechas",
+          caption: "Las mejores fechas de la Riviera Maya se reservan con anticipación.\n\nAl reservar directamente accedes a la atención personalizada de Valentina, traslados privados, menús de chef a la medida y paquetes diseñados para hasta diez huéspedes.\n\nEscríbenos hoy por mensaje directo o visita el enlace en nuestra biografía."
+        },
+        en: {
+          kicker: "Direct Booking",
+          headline: "Reserve your private dates",
+          caption: "Akumal's finest seasonal dates are reserved well in advance.\n\nBooking directly grants dedicated concierge planning with Valentina, VIP transfers, bespoke private chef menus and curated packages for up to ten guests.\n\nSend us a direct message today or tap the link in our bio."
+        },
+        hashtags: "#DirectBooking #LuxuryVillaRental #AkumalMexico #CasaBuhoDorado #RivieraMayaVacation #MemoryMakers"
+      }
+    ];
+
+    const chefSlides = [
+      {
+        id: 101,
+        slug: "chef-slide-01-portada",
+        align: "align-center",
+        image: "images/08-chef-privado.jpg",
+        fallback: "images/08-chef-privado.jpg",
+        es: { kicker: "01 / 06", headline: "El arte de la mesa en la selva" },
+        en: { kicker: "01 / 06", headline: "The art of the table in the jungle" }
+      },
+      {
+        id: 102,
+        slug: "chef-slide-02-dos-cocinas",
+        align: "align-left",
+        image: "images/05-alberca-cocinas.jpg",
+        fallback: "images/05-alberca-cocinas.jpg",
+        es: { kicker: "02 / 06", headline: "Dos cocinas de autor a tu disposición" },
+        en: { kicker: "02 / 06", headline: "Two signature kitchens at your command" }
+      },
+      {
+        id: 103,
+        slug: "chef-slide-03-menu-a-medida",
+        align: "align-left",
+        image: "images/03-arquitectura.jpg",
+        fallback: "images/03-arquitectura.jpg",
+        es: { kicker: "03 / 06", headline: "Menús escritos solo para ti" },
+        en: { kicker: "03 / 06", headline: "Menus written solely for your table" }
+      },
+      {
+        id: 104,
+        slug: "chef-slide-04-desayunos-selva",
+        align: "align-center",
+        image: "images/04-suites.jpg",
+        fallback: "images/04-suites.jpg",
+        es: { kicker: "04 / 06", headline: "Mañanas sin prisa frente al verde" },
+        en: { kicker: "04 / 06", headline: "Unhurried mornings beside the jungle" }
+      },
+      {
+        id: 105,
+        slug: "chef-slide-05-cenas-estrellas",
+        align: "align-left",
+        image: "images/06-concierge.jpg",
+        fallback: "images/06-concierge.jpg",
+        es: { kicker: "05 / 06", headline: "Cenas bajo las estrellas" },
+        en: { kicker: "05 / 06", headline: "Candlelit dinners under the stars" }
+      },
+      {
+        id: 106,
+        slug: "chef-slide-06-reserva",
+        align: "align-center",
+        quoteStyle: true,
+        image: "images/01-la-villa.jpg",
+        fallback: "images/01-la-villa.jpg",
+        es: { kicker: "06 / 06", headline: "We are not hosts, we are memory makers." },
+        en: { kicker: "06 / 06", headline: "We are not hosts, we are memory makers." }
+      }
+    ];
+
+    const chefCopy = {
+      es: {
+        title: "Copy Listo para Publicar (Español)",
+        text: "El verdadero lujo no consiste en conseguir la reservación más difícil de la ciudad, sino en tener al chef cocinando solo para los tuyos mientras cae la noche sobre la selva.\n\nEn Casa Búho Dorado, nuestras dos cocinas —una interior contemporánea y una exterior con horno de leña, asador y comal— se convierten en el escenario de un viaje culinario diseñado exclusivamente para tu estancia.\n\nAntes de tu llegada, Valentina coordina cada preferencia, maridaje y menú, desde desayunos serenos entre los árboles hasta cenas bajo las estrellas.\n\nGuarda este carrusel y escríbenos por mensaje directo para consultar fechas disponibles.",
+        hashtags: "#CasaBuhoDorado #ChefPrivado #AltaGastronomia #AkumalLuxury #VillaPrivada #RivieraMayaFood #QuietLuxuryTravel"
+      },
+      en: {
+        title: "Ready-to-Publish Copy (English)",
+        text: "True luxury is not securing the hardest table in town. It is watching a private chef prepare dinner exclusively for the people you love as twilight settles over the Mayan jungle.\n\nAt Casa Búho Dorado, our two signature kitchens — a refined indoor space and an open-air culinary pavilion with wood-fired oven, grill and comal — set the stage for a deeply personal gastronomic stay.\n\nBefore you even board your flight, Valentina tailors every menu, pairing and craving, from serene breakfasts beside the canopy to starlit fine dining.\n\nSave this carousel and send us a direct message to check available dates.",
+        hashtags: "#CasaBuhoDorado #PrivateChef #InVillaDining #AkumalVilla #RivieraMayaLuxury #QuietLuxury #MemoryMakers"
+      }
+    };
+
+    const availabilityStories = [
+      {
+        id: 201,
+        slug: "story-01-fechas-abiertas",
+        ratio: "story",
+        align: "align-center",
+        image: "images/01-la-villa.jpg",
+        fallback: "images/01-la-villa.jpg",
+        es: { kicker: "Disponibilidad", headline: "Fechas recién abiertas" },
+        en: { kicker: "Availability", headline: "Rare open dates released" },
+        stickerNoteEs: "Enlace discreto inferior: Ver fechas disponibles.",
+        stickerNoteEn: "Subtle link sticker: View open dates."
+      },
+      {
+        id: 202,
+        slug: "story-02-la-villa",
+        ratio: "story",
+        align: "align-left",
+        image: "images/03-arquitectura.jpg",
+        fallback: "images/03-arquitectura.jpg",
+        es: { kicker: "La Residencia", headline: "Cuatro suites en silencio absoluto" },
+        en: { kicker: "The Estate", headline: "Four suites in complete stillness" },
+        stickerNoteEs: "Encuesta minimalista: Familia o escapada privada.",
+        stickerNoteEn: "Minimalist poll: Family gathering or private escape."
+      },
+      {
+        id: 203,
+        slug: "story-03-mar-caribe",
+        ratio: "story",
+        align: "align-left",
+        scrimExtra: true,
+        image: "images/18-bahia-akumal.jpg",
+        fallback: "images/18-bahia-akumal.jpg",
+        es: { kicker: "Ubicación", headline: "A cinco minutos del Mar Caribe" },
+        en: { kicker: "Location", headline: "Five minutes from the Caribbean" },
+        stickerNoteEs: "Conservar el turquesa natural del mar.",
+        stickerNoteEn: "Preserve natural Caribbean turquoise grading."
+      },
+      {
+        id: 204,
+        slug: "story-04-valentina",
+        ratio: "story",
+        align: "align-left",
+        image: "images/10-masajes.jpg",
+        fallback: "images/10-masajes.jpg",
+        es: { kicker: "Concierge", headline: "Valentina orquesta cada instante" },
+        en: { kicker: "Concierge", headline: "Valentina curates every moment" },
+        stickerNoteEs: "Caja de pregunta: Qué experiencia incluirías primero.",
+        stickerNoteEn: "Question prompt: Which experience comes first."
+      },
+      {
+        id: 205,
+        slug: "story-05-reserva-directa",
+        ratio: "story",
+        align: "align-center",
+        quoteStyle: true,
+        image: "images/05-alberca-cocinas.jpg",
+        fallback: "images/05-alberca-cocinas.jpg",
+        es: { kicker: "Reserva Directa", headline: "We are not hosts, we are memory makers." },
+        en: { kicker: "Direct Booking", headline: "We are not hosts, we are memory makers." },
+        stickerNoteEs: "Invita a responder por DM con tus fechas deseadas.",
+        stickerNoteEn: "Invite followers to reply via DM with preferred dates."
+      }
+    ];
+
+    let currentLang = "es";
+    let currentFilter = "todos";
+    let activeItem = null;
+    let modalLang = "es";
+
+    function showToast(msg) {
+      const toast = document.getElementById("status-toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 3600);
+    }
+
+    function buildBoutiqueCardHTML(item, lang, isStory = false) {
+      const d = item[lang] || item.es;
+      const ratioClass = isStory || item.ratio === "story" ? "story-ratio" : "";
+      const alignClass = item.align || "align-center";
+      const scrimClass = item.scrimExtra ? "scrim-extra" : "";
+
+      return `
+        <div class="boutique-card ${alignClass} ${scrimClass} ${ratioClass}">
+          <img class="card-photo" src="${item.image}" alt="${d.headline}" loading="lazy" onerror="this.onerror=null; this.src='${item.fallback}';"/>
+          <div class="card-scrim"></div>
+          <div class="boutique-content">
+            <span class="b-kicker">${d.kicker}</span>
+            <h3 class="b-headline ${item.quoteStyle ? 'quote-style' : ''}">${d.headline}</h3>
+            <div class="b-rule"></div>
+            <div class="b-brand-sign">Casa Búho Dorado</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // High-Resolution Native PNG Exporter (1080x1350 for 4:5 | 1080x1920 for 9:16)
+    function loadImageCORS(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (/^https?:\/\//i.test(url)) {
+          img.crossOrigin = "anonymous";
+        }
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Image load error"));
+        img.src = url;
+      });
+    }
+
+    async function loadExportableImage(item) {
+      const candidates = [item.image];
+      if (item.fallback && !candidates.includes(item.fallback)) {
+        candidates.push(item.fallback);
+      }
+
+      for (const src of candidates) {
+        try {
+          const img = await loadImageCORS(src);
+          const testCanvas = document.createElement("canvas");
+          testCanvas.width = 2;
+          testCanvas.height = 2;
+          testCanvas.getContext("2d").drawImage(img, 0, 0, 2, 2);
+          testCanvas.toDataURL("image/png");
+          return img;
+        } catch (err) {
+          try {
+            const resp = await fetch(src, { mode: "cors" });
+            if (resp.ok) {
+              const blob = await resp.blob();
+              const objUrl = URL.createObjectURL(blob);
+              return await loadImageCORS(objUrl);
+            }
+          } catch (_) {
+            continue;
+          }
+        }
+      }
+      return null;
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawSpacedText(ctx, text, x, y, letterSpacing, align) {
+      const chars = Array.from(text);
+      let totalWidth = 0;
+      chars.forEach((ch, idx) => {
+        totalWidth += ctx.measureText(ch).width + (idx < chars.length - 1 ? letterSpacing : 0);
+      });
+      let cursorX = x;
+      if (align === "center") cursorX = x - totalWidth / 2;
+      else if (align === "right") cursorX = x - totalWidth;
+
+      const prevAlign = ctx.textAlign;
+      ctx.textAlign = "left";
+      chars.forEach((ch) => {
+        ctx.fillText(ch, cursorX, y);
+        cursorX += ctx.measureText(ch).width + letterSpacing;
+      });
+      ctx.textAlign = prevAlign;
+    }
+
+    async function downloadBoutiquePNG(item, lang, btnEl) {
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl._origText = btnEl.textContent;
+        btnEl.textContent = "Generando PNG...";
+      }
+
+      try {
+        await document.fonts.ready;
+        const img = await loadExportableImage(item);
+        if (!img) {
+          showToast("El navegador bloqueó la descarga local (CORS). Abriendo Vista Limpia o súbelo a GitHub Pages.");
+          openSolo(item, lang);
+          return;
+        }
+
+        const isStory = item.ratio === "story";
+        const W = 1080;
+        const H = isStory ? 1920 : 1350;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // 1. Draw full-bleed cover image
+        const imgRatio = img.naturalWidth / img.naturalHeight;
+        const canvasRatio = W / H;
+        let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+        if (imgRatio > canvasRatio) {
+          sw = img.naturalHeight * canvasRatio;
+          sx = (img.naturalWidth - sw) / 2;
+        } else {
+          sh = img.naturalWidth / canvasRatio;
+          sy = (img.naturalHeight - sh) / 2;
+        }
+        if (item.scrimExtra) {
+          ctx.filter = "brightness(0.92) contrast(1.04)";
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+        ctx.filter = "none";
+
+        // 2. Strong multi-stop scrim (no border, no rectangle, maximum legibility)
+        const grad = ctx.createLinearGradient(0, H, 0, 0);
+        if (item.scrimExtra) {
+          grad.addColorStop(0.0, "rgba(8, 7, 5, 0.98)");
+          grad.addColorStop(0.26, "rgba(8, 7, 5, 0.90)");
+          grad.addColorStop(0.48, "rgba(8, 7, 5, 0.62)");
+          grad.addColorStop(0.70, "rgba(8, 7, 5, 0.22)");
+          grad.addColorStop(1.0, "rgba(8, 7, 5, 0.03)");
+        } else {
+          grad.addColorStop(0.0, "rgba(10, 9, 7, 0.95)");
+          grad.addColorStop(0.22, "rgba(10, 9, 7, 0.80)");
+          grad.addColorStop(0.44, "rgba(10, 9, 7, 0.42)");
+          grad.addColorStop(0.66, "rgba(10, 9, 7, 0.12)");
+          grad.addColorStop(1.0, "rgba(10, 9, 7, 0.0)");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 3. Minimal Typography Overlay (Kicker + Headline + Hairline + Brand Name)
+        const d = item[lang] || item.es;
+        const padX = 82;
+        const isCentered = (item.align || "align-center") === "align-center";
+        const anchorX = isCentered ? W / 2 : padX;
+        const alignStr = isCentered ? "center" : "left";
+
+        // Brand Signature at bottom
+        const brandY = H - 80;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.90)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 3;
+        ctx.font = "500 22px 'Inter', sans-serif";
+        ctx.fillStyle = "rgba(255, 252, 245, 0.92)";
+        drawSpacedText(ctx, "CASA BÚHO DORADO", anchorX, brandY, 7, alignStr);
+
+        // Short Gold Hairline
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+        const ruleY = brandY - 50;
+        ctx.fillStyle = "#f2d585";
+        if (isCentered) {
+          ctx.fillRect(W / 2 - 48, ruleY, 96, 2.5);
+        } else {
+          ctx.fillRect(padX, ruleY, 96, 2.5);
+        }
+
+        // Headline
+        const headFontSize = item.quoteStyle ? (isStory ? 78 : 74) : (isStory ? 74 : 70);
+        const headLineH = Math.round(headFontSize * 1.18);
+        const headStyle = item.quoteStyle ? "italic 300" : "400";
+        ctx.font = `${headStyle} ${headFontSize}px 'Playfair Display', Georgia, serif`;
+        const headLines = wrapCanvasLines(ctx, d.headline, W - padX * 2);
+        const headBottomY = ruleY - 46;
+        const headStartY = headBottomY - (headLines.length - 1) * headLineH;
+
+        ctx.fillStyle = item.quoteStyle ? "#fbe8b5" : "#ffffff";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.92)";
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 5;
+        ctx.textAlign = alignStr;
+        headLines.forEach((line, idx) => {
+          ctx.fillText(line, anchorX, headStartY + idx * headLineH);
+        });
+
+        // Kicker
+        const kickerY = headStartY - headFontSize - 24;
+        ctx.font = "600 24px 'Inter', sans-serif";
+        ctx.fillStyle = "#f2d585";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetY = 3;
+        drawSpacedText(ctx, d.kicker.toUpperCase(), anchorX, kickerY, 7.5, alignStr);
+
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetY = 0;
+
+        // Export PNG
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png", 1.0));
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `casa-buho-dorado-${item.slug}-${lang}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`Imagen descargada: casa-buho-dorado-${item.slug}-${lang}.png`);
+      } catch (e) {
+        showToast("No se pudo exportar localmente. Abriendo Vista Limpia para captura.");
+        openSolo(item, lang);
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = btnEl._origText;
+        }
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("instagram-grid");
+      const filtered = currentFilter === "todos"
+        ? posts
+        : posts.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(post => `
+        <article class="post-wrapper">
+          <div onclick="openModalById(${post.id})">
+            ${buildBoutiqueCardHTML(post, currentLang, false)}
+          </div>
+          <div class="post-meta-strip">
+            <span class="post-meta-left">Post ${String(post.id).padStart(2, '0')} | Semana ${post.week}</span>
+            <span class="post-meta-right">${post.day}, ${post.time}</span>
+          </div>
+          <div class="post-meta-title">${post.product}</div>
+          <div class="card-action-row">
+            <button class="btn-action" onclick="downloadById(${post.id}, this)">Descargar PNG</button>
+            <button class="btn-action-outline" onclick="openModalById(${post.id})">Ver Copy ES / EN</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCalendar() {
+      const container = document.getElementById("calendar-container");
+      const weeks = {};
+      posts.forEach(p => {
+        if (!weeks[p.week]) weeks[p.week] = { theme: p.weekTheme, items: [] };
+        weeks[p.week].items.push(p);
+      });
+
+      container.innerHTML = Object.keys(weeks).map(weekNum => {
+        const w = weeks[weekNum];
+        return `
+          <div class="week-block">
+            <div class="week-header">
+              <h2 class="week-title">Semana ${weekNum}</h2>
+              <span class="week-theme">${w.theme}</span>
+            </div>
+            ${w.items.map(post => {
+              const d = post[currentLang];
+              return `
+                <div class="calendar-row">
+                  <img class="cal-thumb" src="${post.image}" alt="${post.product}" loading="lazy" onclick="openModalById(${post.id})" onerror="this.onerror=null; this.src='${post.fallback}';"/>
+                  <div>
+                    <span class="cal-day">Publicación ${String(post.id).padStart(2, '0')} | ${post.day}, ${post.time}</span>
+                    <h3 class="cal-product">${post.product}</h3>
+                    <div class="cal-specs">
+                      Formato: ${post.format}<br/>
+                      Objetivo: ${post.objective}<br/>
+                      CTA: ${post.cta}
+                    </div>
+                  </div>
+                  <div class="cal-copy-preview">${d.caption}</div>
+                  <div class="cal-actions">
+                    <button class="btn-action" onclick="downloadById(${post.id}, this)">Descargar PNG</button>
+                    <button class="btn-action-outline" onclick="copyById(${post.id}, this)">Copiar Copy</button>
+                    <button class="btn-action-outline" onclick="openModalById(${post.id})">Ver Detalle</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderChefCarousel() {
+      const grid = document.getElementById("chef-carousel-grid");
+      grid.innerHTML = chefSlides.map((slide, idx) => `
+        <article class="post-wrapper">
+          <div onclick="openSoloByList('chef', ${idx})">
+            ${buildBoutiqueCardHTML(slide, currentLang, false)}
+          </div>
+          <div class="post-meta-strip">
+            <span class="post-meta-left">Carrusel Chef | Lámina 0${idx + 1}</span>
+            <span class="post-meta-right">1080 x 1350</span>
+          </div>
+          <div class="card-action-row" style="margin-top: 10px;">
+            <button class="btn-action" onclick="downloadFromList('chef', ${idx}, this)">Descargar PNG</button>
+            <button class="btn-action-outline" onclick="openSoloByList('chef', ${idx})">Vista Limpia</button>
+          </div>
+        </article>
+      `).join("");
+
+      const copyGrid = document.getElementById("chef-copy-grid");
+      copyGrid.innerHTML = ["es", "en"].map(lang => `
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="copy-card-lang">${chefCopy[lang].title}</span>
+            <button class="btn-action-outline" style="width:auto; padding:8px 14px;" onclick="copyRawText(\`${(chefCopy[lang].text + "\n\n" + chefCopy[lang].hashtags).replace(/`/g, "\\`")}\`, this)">Copiar</button>
+          </div>
+          <div class="copy-card-text">${chefCopy[lang].text}</div>
+          <div class="copy-card-tags">${chefCopy[lang].hashtags}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderStories() {
+      const grid = document.getElementById("stories-grid");
+      grid.innerHTML = availabilityStories.map((st, idx) => `
+        <article class="post-wrapper">
+          <div onclick="openSoloByList('story', ${idx})">
+            ${buildBoutiqueCardHTML(st, currentLang, true)}
+          </div>
+          <div class="post-meta-strip">
+            <span class="post-meta-left">Historia 0${idx + 1}</span>
+            <span class="post-meta-right">9:16</span>
+          </div>
+          <div class="cal-specs" style="padding: 8px 0 10px; font-size: 11px;">
+            ${currentLang === "es" ? st.stickerNoteEs : st.stickerNoteEn}
+          </div>
+          <button class="btn-action" onclick="downloadFromList('story', ${idx}, this)">Descargar PNG 9:16</button>
+        </article>
+      `).join("");
+
+      const guide = document.getElementById("stories-guide-grid");
+      guide.innerHTML = `
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="copy-card-lang">Guía de Secuencia (Español)</span>
+          </div>
+          <div class="copy-card-text">Publica las cinco historias con una separación de dos horas o en una secuencia continua de fin de semana.
+
+Historia 01 anuncia fechas recién liberadas.
+Historia 02 presenta las cuatro suites y la privacidad total.
+Historia 03 destaca la cercanía de cinco minutos al Mar Caribe.
+Historia 04 presenta a Valentina y las experiencias a la medida.
+Historia 05 invita a responder por mensaje directo con tus fechas deseadas.</div>
+        </div>
+        <div class="copy-card">
+          <div class="copy-card-header">
+            <span class="copy-card-lang">Sequence Guide (English)</span>
+          </div>
+          <div class="copy-card-text">Publish the five stories spaced two hours apart or as a cohesive weekend conversion sequence.
+
+Story 01 announces newly released seasonal dates.
+Story 02 presents the four suites and complete stillness.
+Story 03 highlights the five-minute proximity to the Caribbean Sea.
+Story 04 introduces Valentina and bespoke in-villa experiences.
+Story 05 invites direct replies via DM with preferred dates.</div>
+        </div>
+      `;
+    }
+
+    function openModalById(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      activeItem = post;
+      modalLang = currentLang;
+      syncModalContent();
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function syncModalContent() {
+      if (!activeItem) return;
+      const d = activeItem[modalLang];
+      document.getElementById("modal-visual-pane").innerHTML = buildBoutiqueCardHTML(activeItem, modalLang, false);
+      document.getElementById("modal-schedule").textContent = `Post ${String(activeItem.id).padStart(2, '0')} | Semana ${activeItem.week} | ${activeItem.day}, ${activeItem.time}`;
+      document.getElementById("modal-title").textContent = d.headline;
+      document.getElementById("modal-product").textContent = activeItem.product;
+      document.getElementById("modal-format").textContent = activeItem.format;
+      document.getElementById("modal-objective").textContent = activeItem.objective;
+      document.getElementById("modal-cta").textContent = activeItem.cta;
+      document.getElementById("modal-caption-label").textContent = modalLang === "es" ? "Copy Oficial (Español)" : "Official Copy (English)";
+      document.getElementById("modal-caption").textContent = d.caption;
+      document.getElementById("modal-hashtags").textContent = activeItem.hashtags;
+      document.getElementById("toggle-modal-lang-btn").textContent = modalLang === "es" ? "Ver en Inglés" : "Ver en Español";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      if (!document.getElementById("solo-overlay").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function openSolo(item, lang) {
+      activeItem = item;
+      const frame = document.getElementById("solo-frame");
+      const isStory = item.ratio === "story";
+      frame.classList.toggle("story-frame", isStory);
+      frame.innerHTML = buildBoutiqueCardHTML(item, lang, isStory);
+      const solo = document.getElementById("solo-overlay");
+      solo.classList.add("open");
+      solo.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSolo() {
+      const solo = document.getElementById("solo-overlay");
+      solo.classList.remove("open");
+      solo.setAttribute("aria-hidden", "true");
+      if (!document.getElementById("detail-modal").classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function openSoloByList(type, idx) {
+      const list = type === "chef" ? chefSlides : availabilityStories;
+      openSolo(list[idx], currentLang);
+    }
+
+    function downloadById(id, btnEl) {
+      const post = posts.find(p => p.id === id);
+      if (post) downloadBoutiquePNG(post, currentLang, btnEl);
+    }
+
+    function downloadFromList(type, idx, btnEl) {
+      const list = type === "chef" ? chefSlides : availabilityStories;
+      if (list[idx]) downloadBoutiquePNG(list[idx], currentLang, btnEl);
+    }
+
+    function copyById(id, btnEl) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      const text = `${post[currentLang].caption}\n\n${post.hashtags}`;
+      copyRawText(text, btnEl);
+    }
+
+    function copyRawText(text, btnEl) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (btnEl) {
+          const orig = btnEl.textContent;
+          btnEl.textContent = "Copiado";
+          setTimeout(() => btnEl.textContent = orig, 1600);
+        }
+        showToast("Texto copiado al portapapeles.");
+      });
+    }
+
+    // Event bindings — Click on empty backdrop closes both overlays
+    document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    document.getElementById("solo-close-btn").addEventListener("click", closeSolo);
+    document.getElementById("solo-overlay").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) closeSolo();
+    });
+
+    document.getElementById("modal-download-btn").addEventListener("click", function() {
+      if (activeItem) downloadBoutiquePNG(activeItem, modalLang, this);
+    });
+
+    document.getElementById("copy-caption-btn").addEventListener("click", function() {
+      if (!activeItem) return;
+      copyRawText(`${activeItem[modalLang].caption}\n\n${activeItem.hashtags}`, this);
+    });
+
+    document.getElementById("toggle-modal-lang-btn").addEventListener("click", function() {
+      modalLang = modalLang === "es" ? "en" : "es";
+      syncModalContent();
+    });
+
+    document.getElementById("open-solo-btn").addEventListener("click", function() {
+      if (activeItem) openSolo(activeItem, modalLang);
+    });
+
+    document.getElementById("solo-download-btn").addEventListener("click", function() {
+      if (activeItem) downloadBoutiquePNG(activeItem, currentLang, this);
+    });
+
+    document.querySelectorAll("#main-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#main-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-panel");
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll("#filter-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filter-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.getAttribute("data-filter");
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll(".lang-switch .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-switch .tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.getAttribute("data-lang");
+        renderAll();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const solo = document.getElementById("solo-overlay");
+        if (solo.classList.contains("open")) {
+          closeSolo();
+        } else {
+          closeModal();
+        }
+      }
+    });
+
+    function renderAll() {
+      renderGrid();
+      renderCalendar();
+      renderChefCarousel();
+      renderStories();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
